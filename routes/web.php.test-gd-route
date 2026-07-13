@@ -1,0 +1,9 @@
+// Add this route temporarily to test GD in Laravel context
+Route::get('/test-gd-laravel', function() {
+    return response()->json([
+        'gd_loaded' => extension_loaded('gd'),
+        'gd_info' => function_exists('gd_info') ? gd_info() : null,
+        'php_version' => PHP_VERSION,
+        'loaded_extensions' => get_loaded_extensions(),
+    ]);
+});
